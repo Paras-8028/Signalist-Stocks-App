@@ -12,7 +12,9 @@ export default function SignUpPage() {
             <SignUp
                 path="/sign-up"
                 routing="path"
-                fallbackRedirectUrl="/dashboard"
+                signInUrl="/sign-in"
+                fallbackRedirectUrl="/overview"
+                signInFallbackRedirectUrl="/watchlist"
                 appearance={clerkAuthAppearance}
             />
         </AuthLayout>

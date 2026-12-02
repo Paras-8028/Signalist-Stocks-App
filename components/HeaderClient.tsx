@@ -86,15 +86,17 @@ export function HeaderClient({ user, initialStocks }: HeaderClientProps) {
             </div>
 
             {/* Mobile Navigation Drawer */}
-            {mobileMenuOpen && (
-                <div className="lg:hidden fixed inset-x-0 top-[68px] bg-[#050816]/95 backdrop-blur-2xl border-b border-[rgba(148,163,184,0.18)] p-5 shadow-2xl animate-in slide-in-from-top-2 duration-200 z-50">
-                    <NavItems
-                        initialStocks={initialStocks}
-                        mobile
-                        onNavigate={() => setMobileMenuOpen(false)}
-                    />
-                </div>
-            )}
+            <Show when="signed-in">
+                {mobileMenuOpen && (
+                    <div className="lg:hidden fixed inset-x-0 top-[68px] bg-[#050816]/95 backdrop-blur-2xl border-b border-[rgba(148,163,184,0.18)] p-5 shadow-2xl animate-in slide-in-from-top-2 duration-200 z-50">
+                        <NavItems
+                            initialStocks={initialStocks}
+                            mobile
+                            onNavigate={() => setMobileMenuOpen(false)}
+                        />
+                    </div>
+                )}
+            </Show>
         </header>
     );
 }

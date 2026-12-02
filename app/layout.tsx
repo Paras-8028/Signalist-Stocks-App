@@ -28,6 +28,8 @@ export default function RootLayout({
 }>) {
     return (
         <ClerkProvider
+            signInFallbackRedirectUrl="/watchlist"
+            signUpFallbackRedirectUrl="/overview"
             appearance={{
                 theme: dark,
                 variables: {
